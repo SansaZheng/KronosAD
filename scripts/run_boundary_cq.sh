@@ -26,6 +26,7 @@ PY
 fi
 if [[ "$stage" == smoke ]]; then
   python -u -m knowledge_boundary.experiment --dataset sd_stock --seeds 42 --base-steps 5 --cnn-steps 5 --kan-steps 5 --phase qualification --device "$device" --output "$CQ_OUTPUT_DIR/experiment" > "$CQ_OUTPUT_DIR/progress.log" 2>&1
+  python -u -m knowledge_boundary.qualify --weights "$CQ_OUTPUT_DIR/experiment/weights/Kronos-mini" --output "$CQ_OUTPUT_DIR/actual_shape.json" --device "$device" >> "$CQ_OUTPUT_DIR/progress.log" 2>&1
 else
   python -u -m knowledge_boundary.experiment --dataset "$stage" --device "$device" --output "$CQ_OUTPUT_DIR/experiment" > "$CQ_OUTPUT_DIR/progress.log" 2>&1
 fi
