@@ -218,7 +218,8 @@ def load_fitted(path,weight_path,device):
 def run(args):
     output=args.output;output.mkdir(parents=True,exist_ok=False)
     started=time.monotonic();torch.set_num_threads(args.threads)
-    runtime={'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+    from .core import source_commit,source_fingerprints
+    runtime={'source_commit':source_commit(),'source_fingerprints':source_fingerprints(),
              'packages':{n:importlib.metadata.version(n) for n in ('torch','numpy','pandas','scipy','scikit-learn','huggingface-hub')},
              'device':args.device,'dataset':args.dataset,'seeds':list(args.seeds),'phase':getattr(args,'phase','qualification'),
              'weight_revision':WEIGHT_REVISION,'weights_sha256':WEIGHT_SHA,'paid_compute_usd':0,

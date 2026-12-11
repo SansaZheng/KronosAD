@@ -17,6 +17,25 @@ from knowledge_boundary.experiment import save_probe,load_probe
 torch.set_num_threads(1)
 
 
+def test_archive_requires_explicit_full_pinned_source_commit(tmp_path,monkeypatch):
+    from knowledge_boundary.core import source_commit
+    monkeypatch.delenv('KB_SOURCE_COMMIT',raising=False)
+    with pytest.raises(ValueError,match='archive requires'):source_commit(tmp_path)
+    monkeypatch.setenv('KB_SOURCE_COMMIT','short')
+    with pytest.raises(ValueError,match='full lowercase'):source_commit(tmp_path)
+    monkeypatch.setenv('KB_SOURCE_COMMIT','a'*40)
+    assert source_commit(tmp_path)=='a'*40
+
+
+def test_source_commit_rejects_mismatched_checkout(tmp_path,monkeypatch):
+    from knowledge_boundary.core import source_commit
+    import subprocess
+    subprocess.run(['git','init','-q',str(tmp_path)],check=True)
+    monkeypatch.setattr(subprocess,'check_output',lambda *a,**k:'b'*40+'\n')
+    monkeypatch.setenv('KB_SOURCE_COMMIT','a'*40)
+    with pytest.raises(ValueError,match='differs'):source_commit(tmp_path)
+
+
 def test_correctness_is_not_anomaly_membership():
     np.testing.assert_array_equal(correctness([0,1,1,0],[.1,.1,2,2],1),[1,0,1,0])
     with pytest.raises(ValueError):correctness([0,-1],[.1,2],1)
@@ -118,7 +137,7 @@ def test_end_to_end_all_recipes_sealed_before_any_test_target_access(tmp_path,mo
         for role in ['base_train','pot','boundary_fit']:
             x,y=draw(300);payload={'X':x,'index':np.arange(300),'groups':np.arange(300)//20}
             if role=='boundary_fit':payload['y']=y
-            np.savez_compressed(folder/f'{role}_42.npz',**payload)
+            for seed in (42,43,44):np.savez_compressed(folder/f'{role}_{seed}.npz',**payload)
         meta={'feature_count':4}
         for role in ['validation','test']:
             x,y=draw(320);x.tofile(folder/f'{role}.x.f32');y.tofile(folder/f'{role}.y.i8')
@@ -130,16 +149,23 @@ def test_end_to_end_all_recipes_sealed_before_any_test_target_access(tmp_path,mo
     def guarded(folder,role,targets=False,groups=False):
         if role=='test' and targets:
             assert (root/'test_label_gate.json').exists()
-            assert len(list(root.glob('runs/*/*/test_scores.npz')))==2
+            assert len(list(root.glob('runs/*/*/test_scores.npz')))==6
             gate=json.loads((root/'test_label_gate.json').read_text())
-            assert len(gate['recipes'])==2;access.append(1)
+            assert len(gate['recipes'])==6;access.append(1)
         return original(folder,role,targets,groups)
     monkeypatch.setattr(ex.data,'full',guarded)
     args=Namespace(output=root,dataset='sd_stock',device='cpu',threads=1,batch_size=64,
-        seeds=[42],base_steps=2,cnn_steps=2,kan_steps=2,data_root=tmp_path,keep_inputs=False)
+        seeds=[42,43,44],base_steps=2,cnn_steps=2,kan_steps=2,data_root=tmp_path,keep_inputs=False,phase='benchmark')
     ex.run(args)
     assert len(access)==1
     complete=json.loads((root/'complete.json').read_text())
-    assert complete['method_records']==7 and complete['backbone_fits']==2
-    assert len(list((root/'cohort_indices').glob('*.npz')))==3
+    assert complete['method_records']==21 and complete['backbone_fits']==6
+    assert len(list((root/'cohort_indices').glob('*.npz')))==9
     assert not (root/'input').exists()
+    from knowledge_boundary import verify as audit
+    monkeypatch.setattr(audit,'WEIGHT_SHA',ex.file_hash(weight/'model.safetensors'))
+    # Tiny synthetic weights are intentionally distinct from benchmark weights.
+    import shutil
+    shutil.copytree(weight,root/'weights/Kronos-mini')
+    result=audit.verify(root)
+    assert result['records_verified']==21 and len(result['checkpoint_replay'])==6

@@ -7,12 +7,13 @@ export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 export MPLCONFIGDIR="$CQ_OUTPUT_DIR/mpl-cache"
 mkdir -p "$CQ_OUTPUT_DIR"
 python -m pip install --no-cache-dir -q -r requirements-knowledge-boundary.txt
-trap 'tail -n 70 "$CQ_OUTPUT_DIR/progress.log" >&2 || true' ERR
+trap 'for kb_log in tests.txt progress.log; do if [[ -f "$CQ_OUTPUT_DIR/$kb_log" ]]; then tail -n 100 "$CQ_OUTPUT_DIR/$kb_log" >&2; fi; done' ERR
 if [[ "$stage" == env ]]; then
-  python -m pytest tests/test_knowledge_boundary.py tests/test_anomaly.py tests/test_supervised_data.py tests/test_transaction_data.py tests/test_ieee_cis_local.py tests/test_unsupervised_benchmark.py -q > "$CQ_OUTPUT_DIR/tests.txt" 2>&1
+  python -m pytest tests/test_knowledge_boundary.py tests/test_boundary_evidence.py tests/test_anomaly.py tests/test_supervised_data.py tests/test_transaction_data.py tests/test_ieee_cis_local.py tests/test_unsupervised_benchmark.py -q > "$CQ_OUTPUT_DIR/tests.txt" 2>&1
   python - <<'PY' > "$CQ_OUTPUT_DIR/env.json"
 import json,platform,torch,subprocess,importlib.metadata
-print(json.dumps(dict(status='passed',python=platform.python_version(),source_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),torch=torch.__version__,numpy=importlib.metadata.version('numpy')),indent=2))
+from knowledge_boundary.core import source_commit,source_fingerprints
+print(json.dumps(dict(status='passed',python=platform.python_version(),source_commit=source_commit(),source_fingerprints=source_fingerprints(),torch=torch.__version__,numpy=importlib.metadata.version('numpy')),indent=2))
 PY
   exit 0
 fi
@@ -29,6 +30,7 @@ if [[ "$stage" == smoke ]]; then
   python -u -m knowledge_boundary.qualify --weights "$CQ_OUTPUT_DIR/experiment/weights/Kronos-mini" --output "$CQ_OUTPUT_DIR/actual_shape.json" --device "$device" >> "$CQ_OUTPUT_DIR/progress.log" 2>&1
 else
   python -u -m knowledge_boundary.experiment --dataset "$stage" --device "$device" --output "$CQ_OUTPUT_DIR/experiment" > "$CQ_OUTPUT_DIR/progress.log" 2>&1
+  python -u -m knowledge_boundary.verify "$CQ_OUTPUT_DIR/experiment" --output "$CQ_OUTPUT_DIR/experiment/verification.json" >> "$CQ_OUTPUT_DIR/progress.log" 2>&1
 fi
 python - <<'PY' > "$CQ_OUTPUT_DIR/artifact_size.json"
 import os,json,pathlib

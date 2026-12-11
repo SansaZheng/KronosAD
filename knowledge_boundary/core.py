@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
+import re
+import subprocess
 
 import numpy as np
 from scipy.special import expit, logit
@@ -17,6 +20,29 @@ def file_hash(path):
     with Path(path).open('rb') as f:
         while block := f.read(2**20): h.update(block)
     return h.hexdigest()
+
+
+def source_commit(root=None):
+    """CQ Kaggle transports a pinned archive without .git; require its SHA."""
+    root = Path(root) if root is not None else Path(__file__).resolve().parents[1]
+    declared = os.environ.get('KB_SOURCE_COMMIT')
+    if declared is not None and re.fullmatch(r'[0-9a-f]{40}', declared) is None:
+        raise ValueError('KB_SOURCE_COMMIT must be a full lowercase commit SHA')
+    if (root/'.git').exists():
+        actual = subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+        if declared is not None and declared != actual:
+            raise ValueError('Declared CQ commit differs from checkout HEAD')
+        return actual
+    if declared is None:
+        raise ValueError('Source archive requires CQ-pinned KB_SOURCE_COMMIT')
+    return declared
+
+
+def source_fingerprints():
+    root=Path(__file__).resolve().parents[1]
+    paths=[*sorted((root/'knowledge_boundary').glob('*.py')),root/'benchmarks/models.py',
+           root/'benchmarks/data.py',root/'requirements-knowledge-boundary.txt',root/'scripts/run_boundary_cq.sh']
+    return {str(p.relative_to(root)):file_hash(p) for p in paths}
 
 
 def save_json(path, value):

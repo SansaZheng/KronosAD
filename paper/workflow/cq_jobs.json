@@ -1,0 +1,14 @@
+{
+  "source_commit": "f666287296a1b4492f21cd2302427d00269953bb",
+  "jobs": {
+    "environment": "j-1212-136b1f",
+    "smoke": "j-1212-0a21bc",
+    "sapienza_15S": "j-1212-368b12",
+    "sd_stock": "j-1212-899f63",
+    "sd_crypto": "j-1212-1db7a2",
+    "tabformer": "j-1212-bd21e1"
+  },
+  "prior_failed_jobs": [
+    "j-1212-06ce6f"
+  ]
+}
