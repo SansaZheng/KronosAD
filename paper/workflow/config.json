@@ -1,0 +1,31 @@
+{
+  "revision": 1,
+  "project_path": "/Users/zyy/ResearchWork/KronosAD-boundary-20261212",
+  "venue": null,
+  "research": {
+    "topic": "KronosAD知识边界可靠性增强的配对验证",
+    "route_id": "kb-corrector-20261212-v1",
+    "method_name": "KronosAD + KB-Corrector",
+    "route": "Frozen unsupervised feature autoencoder; supervised correctness probes and compact spline-KAN reliability reranking; matched score-only and random-backbone controls",
+    "hypothesis": "Hidden-state correctness boundaries improve held-out anomaly detection beyond the same labelled data used for score-only calibration; null or harmful results are valid outcomes"
+  },
+  "datasets": [
+    "sapienza_15S",
+    "sd_stock",
+    "sd_crypto",
+    "tabformer"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "compute": {
+    "paid_budget_usd": 0,
+    "policy": "CQ only for GPU or long CPU jobs; free lab or Kaggle only; no Colab CU or paid rentals; preserve other jobs"
+  },
+  "output_root": "results/knowledge_boundary_20261212",
+  "base_commit": "2c0e70eb9461081c49a4ef4cfd62f4560f345477",
+  "historical_test_reuse": true,
+  "supervision": "base fitting/POT label-blind; boundary fitting and operating-point selection use only disjoint mechanism-train/validation labels"
+}
