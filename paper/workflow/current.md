@@ -1,9 +1,7 @@
-# Active: archive-compatible qualification before four paired benchmarks
+# Active: GPU qualification, then four paired benchmarks
 
-Executor: Codex directly, route kb-corrector-20261212-v1, venue none. [Fixed task prompt](prompts/001-implement-qualify.md).
+Executor: Codex directly; route kb-corrector-20261212-v1; venue none. [Task prompt](prompts/001-implement-qualify.md). Scientific source:732df102d67ebac7289aa28001825efc98b80801.
 
-CQ diagnostic identified the actual failure: the pinned GitHub source archive has no .git directory; the run attempted git rev-parse. Diagnostic j-1212-136b1f passed60 tests and failed the end-to-end provenance call. Its predecessor j-1212-06ce6f failed with an obscured log. Both are retained. The separate dependency warnings were not the observed test failure.
+CPU gate j-1212-4bdade passed70 tests in30.18s on the complete CQ archive, Python3.13.18. GitHub Actions also passed. Prior archive-provenance failures and local missing-data limitations are retained in qualification.json. No numerical protocol was changed.
 
-The provenance fix requires a full CQ-pinned KB_SOURCE_COMMIT for archives and records actual source SHA256 fingerprints. No model, data split, training budget or enhancement-selection rule changed. Local code/evidence/legacy algorithm checks:50 passed, including a six-fit/21-record synthetic end-to-end independent checkpoint replay. Local full-data tests cannot run in the sparse checkout (12 missing-data failures,49 passed); CQ's diagnostic confirmed all corresponding data tests passed with the complete source archive.
-
-Independent NumPy metrics, validation-only threshold enumeration, checkpoint replay, paired group statistics and honest aggregate report generation are implemented. Statistical details were fixed before any enhanced test results. Next: replace the blocked CQ chain with one archive-compatible pinned source, require70 CPU checks, then actual-shape GPU smoke and four complete three-seed batches. Free Kaggle only; no paid rentals or Colab CU. No enhanced performance result has been observed or claimed.
+GPU actual-data smoke j-1212-c6a7e5 is assigned. The four complete three-seed jobs depend on it: sapienza_15S j-1212-a28d8b; sd_stock j-1212-9c794e; sd_crypto j-1212-ffce3c; tabformer j-1212-1d4e8a. All use the same pinned source and supervised-information controls. No enhanced financial test result has been observed or claimed. Full completion still requires actual outputs, independent verification, statistical reporting and main-branch publication.

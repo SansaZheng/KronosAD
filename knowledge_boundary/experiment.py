@@ -24,6 +24,7 @@ from anomaly.pot import POTThreshold
 from benchmarks.evaluation import evaluate
 from benchmarks.models import Preprocessor, AdapterDetector, make_adapter
 from . import data
+from .storage import save_scores,save_prediction_scores,load_scores
 from .core import (Standardizer, ScoreProbe, CNNProbe, SplineKANProbe, ConstantProbe,
                    correctness, score_features, prior_adjusted_score, choose_threshold,
                    threshold_value, probe_metrics, fit_probe, predict_logits,
@@ -144,7 +145,7 @@ def fit_one(name,seed,random_backbone,inputs,output,weight_path,device,batch_siz
     thresholds={'base_pot':{'threshold':threshold.threshold,'policy':'label_blind_POT'},
                 'base_validation_threshold':choose_threshold(v_y,val_s)}
     thresholds.update({key:choose_threshold(v_y,value) for key,value in values.items() if key!='base'})
-    np.savez_compressed(out/'validation_evidence.npz',y=np.asarray(v_y),groups=np.asarray(data.full(inputs,'validation',groups=True)),
+    save_scores(out/'validation_evidence.npz',y=np.asarray(v_y),groups=np.asarray(data.full(inputs,'validation',groups=True)),
                         correctness=c_val,full_logits=val_full,score_logits=val_score,compact_logits=val_compact,**values)
     np.savez_compressed(out/'boundary_fit_evidence.npz',index=boundary['index'],groups=boundary['groups'],
                         reference_label=boundary['y'],base_scores=s_fit,correctness=c_fit)
@@ -171,6 +172,7 @@ def predict_test(fitted,inputs,device,batch_size):
     x=data.full(inputs,'test');r=fitted.recipe;rank=r['selected_dimensions'];t=r['pot']['threshold']
     names=('base','compact_boundary') if r['backbone']=='random' else ('base','score_boundary','full_hidden_boundary','compact_boundary')
     output={n:np.empty(len(x),np.float64) for n in names}
+    raw_logits={n:np.empty(len(x),np.float32) for n in names if n!='base'}
     for start in range(0,len(x),batch_size):
         end=min(start+batch_size,len(x));s,h=extract_state(fitted.detector,fitted.prep,x[start:end],device)
         hh=fitted.hidden_norm.transform(h);aa=fitted.aux_norm.transform(score_features(s,t));output['base'][start:end]=s
@@ -178,14 +180,16 @@ def predict_test(fitted,inputs,device,batch_size):
         if r['backbone']=='kronos':probes.update(score_boundary=(fitted.score_probe,None),full_hidden_boundary=(fitted.full_probe,hh))
         for name,(probe,states) in probes.items():
             logits=predict_logits(probe,states,aa,device,batch_size)
+            raw_logits[name][start:end]=logits
             output[name][start:end]=prior_adjusted_score(logits,r['prior_correctness'],s,t)
-    path=fitted.path/'test_scores.npz';np.savez_compressed(path,**output)
+    path=fitted.path/'test_scores.npz'
+    save_prediction_scores(path,output['base'],raw_logits,r['prior_correctness'],t,output)
     return path
 
 
 def evaluate_saved(fitted,labels,groups):
     r=fitted.recipe;records=[]
-    with np.load(fitted.path/'test_scores.npz',allow_pickle=False) as saved:
+    with load_scores(fitted.path/'test_scores.npz') as saved:
         names=['base_pot','compact_boundary'] if r['backbone']=='random' else ['base_pot','base_validation_threshold','score_boundary','full_hidden_boundary','compact_boundary']
         for name in names:
             score=saved['base' if name.startswith('base_') else name]

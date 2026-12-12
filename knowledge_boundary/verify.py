@@ -15,6 +15,7 @@ import torch
 
 from .core import file_hash,save_json,score_features,prior_adjusted_score,predict_logits,extract_state
 from .experiment import WEIGHT_SHA,load_fitted
+from .storage import load_scores
 
 
 def independent_metrics(y,score,threshold):
@@ -70,7 +71,7 @@ def replay(directory,root,features):
     for name,(probe,states) in probes.items():
         values[name]=prior_adjusted_score(predict_logits(probe,states,aa,'cpu'),r['prior_correctness'],s,d)
     errors={}
-    with np.load(directory/'test_scores.npz',allow_pickle=False) as saved:
+    with load_scores(directory/'test_scores.npz') as saved:
         for name,value in values.items():
             expected=saved[name][:len(value)]
             np.testing.assert_allclose(value,expected,rtol=5e-4,atol=2e-5,err_msg=str(directory/name))
@@ -108,7 +109,7 @@ def verify(root,replay_models=True):
         with np.load(directory/'boundary_fit_evidence.npz',allow_pickle=False) as f:
             c=((f['base_scores']>=pot['threshold'])==f['reference_label']).astype(np.int8)
             np.testing.assert_array_equal(c,f['correctness']);check_equal(float(c.mean()),recipe['prior_correctness'],'correctness prior')
-        with np.load(directory/'validation_evidence.npz',allow_pickle=False) as f:
+        with load_scores(directory/'validation_evidence.npz') as f:
             vy=f['y'];base=f['base']
             for key in ['score_boundary','full_hidden_boundary','compact_boundary']:
                 logits=f[{'score_boundary':'score_logits','full_hidden_boundary':'full_logits','compact_boundary':'compact_logits'}[key]]
@@ -123,7 +124,7 @@ def verify(root,replay_models=True):
         selected=next((x for x in recipe['k_candidates'] if x['near_full_qualified']),recipe['k_candidates'][-1])
         assert selected['k']==recipe['selected_k']
         if replay_models:replays[folder]=replay(directory,root,audit)
-        with np.load(directory/'test_scores.npz',allow_pickle=False) as saved:
+        with load_scores(directory/'test_scores.npz') as saved:
             rows=[r for r in records if r['seed']==recipe['seed'] and r['backbone']==recipe['backbone']]
             for r in rows:
                 assert r['recipe_sha256']==sha and r['test_scores_sha256']==file_hash(directory/'test_scores.npz')

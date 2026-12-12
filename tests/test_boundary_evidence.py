@@ -45,3 +45,31 @@ def test_six_group_exact_permutation_and_paired_interval():
 
 def test_holm_family_control():
     np.testing.assert_allclose(holm([.01,.04,.02,.8]),[.04,.08,.06,.8])
+
+
+def test_score_storage_preserves_every_bit_and_reads_legacy_npz(tmp_path):
+    from knowledge_boundary.storage import save_scores,load_scores
+    import numpy as np
+    arrays={'base':np.array([0.,-0.,np.inf,-np.inf,np.nan,1e-300,1e200]),
+            'compact_boundary':np.random.default_rng(4).normal(size=(120,3))}
+    for compressed in (False,True):
+        path=tmp_path/f'{compressed}.npz'
+        (save_scores if compressed else np.savez_compressed)(path,**arrays)
+        with load_scores(path) as saved:
+            for key,value in arrays.items():
+                assert saved[key].shape==value.shape
+                assert saved[key].tobytes()==value.tobytes()
+
+
+def test_prediction_archive_retains_native_logits_and_identical_scores(tmp_path):
+    from knowledge_boundary.storage import save_prediction_scores,load_scores
+    from knowledge_boundary.core import prior_adjusted_score
+    base=np.array([.01,.8,1.,2.,4.,100.],dtype=np.float64)
+    logits={'compact_boundary':np.array([-100.,-10.,0.,1.,30.,100.],np.float32)}
+    for prior in (.001,.99,1.):
+        expected={'compact_boundary':prior_adjusted_score(logits['compact_boundary'],prior,base,1.)}
+        path=tmp_path/f'{prior}.npz';save_prediction_scores(path,base,logits,prior,1.,expected)
+        with load_scores(path) as f:
+            assert f.raw('compact_boundary').tobytes()==logits['compact_boundary'].tobytes()
+            np.testing.assert_array_equal(f['base'],base)
+            np.testing.assert_array_equal(f['compact_boundary'],expected['compact_boundary'])

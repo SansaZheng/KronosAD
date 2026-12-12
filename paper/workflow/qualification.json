@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-12",
+  "scientific_source_commit": "732df102d67ebac7289aa28001825efc98b80801",
+  "local_algorithm_and_evidence_checks": {
+    "passed": 50,
+    "synthetic_end_to_end": {
+      "base_fits": 6,
+      "records": 21,
+      "checkpoint_replays": 6
+    },
+    "not_financial_results": true
+  },
+  "github_actions": {
+    "run_id": 48866829908,
+    "name": "Knowledge boundary tests",
+    "conclusion": "success",
+    "url": "https://github.com/SansaZheng/KronosAD/actions/runs/48866829908"
+  },
+  "prior_cq_attempts": {
+    "j-1212-06ce6f": "failed; wrapper did not expose pytest traceback",
+    "j-1212-136b1f": "60 passed;1 failed because source archive lacks .git; provenance call failed"
+  },
+  "fix": "explicit full pinned source SHA plus actual source file hashes; no numerical-method changes",
+  "local_full_data_tests": {
+    "passed": 49,
+    "failed": 12,
+    "reason": "intentionally sparse local checkout omits data; corresponding complete-archive CQ tests passed"
+  },
+  "formal_performance_results_at_fix": null,
+  "statistics_fixed_before_enhanced_test_access": {
+    "bootstrap": 2000,
+    "permutation_exact_max_groups": 17,
+    "monte_carlo": 4096,
+    "primary_multiplicity": "Holm4",
+    "seed": 20261212
+  },
+  "cq_environment": {
+    "job_id": "j-1212-4bdade",
+    "passed": 70,
+    "seconds": 30.18,
+    "source_commit": "732df102d67ebac7289aa28001825efc98b80801",
+    "python": "3.13.18",
+    "status": "done; outputs verified"
+  },
+  "storage_recovery": {
+    "job": "j-1212-1d4e8a",
+    "failure": "provider COMPLETE; CQ archive unpack rejected total output >500MiB",
+    "financial_results_retrieved": false,
+    "change": "native float32 logits and fixed score formula, unquantized float64 base; reversible byte shuffle; no training or selection changes",
+    "local_checks": 52,
+    "three_market_jobs_done": [
+      "j-1212-a28d8b",
+      "j-1212-9c794e",
+      "j-1212-ffce3c"
+    ]
+  }
+}

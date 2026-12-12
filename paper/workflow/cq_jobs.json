@@ -1,14 +1,22 @@
 {
-  "source_commit": "f666287296a1b4492f21cd2302427d00269953bb",
+  "source_commit": "732df102d67ebac7289aa28001825efc98b80801",
   "jobs": {
-    "environment": "j-1212-136b1f",
-    "smoke": "j-1212-0a21bc",
-    "sapienza_15S": "j-1212-368b12",
-    "sd_stock": "j-1212-899f63",
-    "sd_crypto": "j-1212-1db7a2",
-    "tabformer": "j-1212-bd21e1"
+    "environment": "j-1212-4bdade",
+    "smoke": "j-1212-c6a7e5",
+    "sapienza_15S": "j-1212-a28d8b",
+    "sd_stock": "j-1212-9c794e",
+    "sd_crypto": "j-1212-ffce3c",
+    "tabformer": "j-1212-1d4e8a"
   },
   "prior_failed_jobs": [
-    "j-1212-06ce6f"
+    "j-1212-06ce6f",
+    "j-1212-136b1f"
+  ],
+  "replaced_queued_jobs": [
+    "j-1212-0a21bc",
+    "j-1212-368b12",
+    "j-1212-899f63",
+    "j-1212-1db7a2",
+    "j-1212-bd21e1"
   ]
 }

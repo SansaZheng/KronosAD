@@ -13,6 +13,7 @@ import torch
 from .core import save_json
 from .data import DATASETS
 from .statistics import group_counts,paired_interval,paired_permutation,holm
+from .storage import load_scores
 
 DISPLAY={'sapienza_15S':'Sapienza15S','sd_stock':'SD-FMM股票','sd_crypto':'SD-FMM加密货币','tabformer':'IBM TabFormer'}
 METRICS=('precision','recall','f1','average_precision','pr_auc_trapezoid','roc_auc','fpr')
@@ -47,7 +48,7 @@ def report(inputs,output,document):
             flat.append({'dataset':name,'seed':r['seed'],'backbone':r['backbone'],'method':r['method'],
                          'threshold':r['operating_point']['threshold'],**r['metrics']})
             folder=root/'runs'/f'seed{r["seed"]}'/r['backbone']
-            with np.load(folder/'test_scores.npz',allow_pickle=False) as f:
+            with load_scores(folder/'test_scores.npz') as f:
                 score=f['base' if r['method'].startswith('base_') else r['method']]
             _,c=group_counts(y,score,r['operating_point']['threshold'],groups)
             counts[r['backbone'],r['method'],r['seed']]=c

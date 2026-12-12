@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "python": "3.13.18",
+  "source_commit": "732df102d67ebac7289aa28001825efc98b80801",
+  "source_fingerprints": {
+    "knowledge_boundary/__init__.py": "fdefa6bc255d5e9fa9f78b9576ad7160861289e224efa4dc8926f28f85e6182e",
+    "knowledge_boundary/core.py": "66be60fb8bb4c2b119ae87eb7f58c6ef59f3c5658e4947506101de326ff5910e",
+    "knowledge_boundary/data.py": "bd30bbbcc1fd432d4d0b94e5c0470069954ddf95c220a28c41cc195aa07f713b",
+    "knowledge_boundary/experiment.py": "c99c2b69cd62bde9887d87d5926d2d3aa389c952fd9bdf3c6d59bb30c8626b01",
+    "knowledge_boundary/qualify.py": "a06f69285d1bb6ff57a43ec5ef7cae7841f979427baddd7a0ebee0b803b82b3f",
+    "knowledge_boundary/report.py": "1c65b9722bbf768320eabbd53331eb5d1bad822110416f35d748ac4e7ead1ef6",
+    "knowledge_boundary/statistics.py": "4ed282e6bdfe847147fa5f4d8d488eb5b60c72c2293108cbafec13959428bdd9",
+    "knowledge_boundary/verify.py": "c00f729a7f39cd6a3c5f305ad012aa588c37f381fba9117f1a5ca176e4a81f14",
+    "benchmarks/models.py": "06fb6a94a5bed4387de5b7ffc8d9f15cb9227e0fc8d9766195d3e66d87c62924",
+    "benchmarks/data.py": "56eee036cd874b2e64aeb143c8019f153f70d115913a5d4b26c8b85964dd0c39",
+    "requirements-knowledge-boundary.txt": "98a4534f544a139d74b1635dcaa13a6fce0181fdc5206d57048a683363426c8b",
+    "scripts/run_boundary_cq.sh": "58355bf35a0bb897d893b7d00ff437a02fc405a83cc08c573d3764296c7605b9"
+  },
+  "torch": "2.11.0+cpu",
+  "numpy": "2.3.5"
+}
