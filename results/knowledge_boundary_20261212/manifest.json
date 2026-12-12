@@ -1,0 +1,77 @@
+{
+  "result_commit": "3e5543098ed02438bae4c94f6d83fb62bff7b7c0",
+  "scientific_source_commits": [
+    "732df102d67ebac7289aa28001825efc98b80801",
+    "237670bf0a567156581c999caa6332dac0423a7f"
+  ],
+  "records": 84,
+  "source_tests": {
+    "local": 52,
+    "cq_full_data": 72
+  },
+  "all_four_cq_and_local_audits": "passed",
+  "files": {
+    "REPORT_EN.md": {
+      "bytes": 2090,
+      "sha256": "f494036a1801b0975c327f1353e61c31f3dc9f2e9460f24d8a758921f2ab1650"
+    },
+    "before_after.csv": {
+      "bytes": 1129,
+      "sha256": "54a9a298dc2924c651848090fa2da9a07057a08ba3b501d9528bd24c82b01570"
+    },
+    "before_after.png": {
+      "bytes": 98513,
+      "sha256": "fd062db86f3b5b291325a5c81ce491b202be665030a70b16878217af1e937657"
+    },
+    "cohorts.json": {
+      "bytes": 34981,
+      "sha256": "0eff5caa7ced5fbe226c39599ee80aaa7337d5e8d415be1823b5e59ee0a3b99e"
+    },
+    "execution.json": {
+      "bytes": 10095,
+      "sha256": "fbba0a1afe32e9dab3465a2dd3a6c6d2528e07dac9b84056f8f8df08853bd47e"
+    },
+    "hardware_and_jobs.json": {
+      "bytes": 1409,
+      "sha256": "0d2ad1af7a59e7243d5397eb0b2096baa378c1af5a5306d42bd89839928e71cc"
+    },
+    "metrics.csv": {
+      "bytes": 21582,
+      "sha256": "fe7e1b5d1c70b3a32a761390d931af914e6e8f1436f88860b13e02a056444511"
+    },
+    "paired_comparisons.json": {
+      "bytes": 11017,
+      "sha256": "ee4c5e75a0937d5b10de165233dd81f5fcb94b2c9230d51c15efd224856fe73b"
+    },
+    "primary_findings.json": {
+      "bytes": 1962,
+      "sha256": "1d169acc9e6c626bfafe844f8a51b80b52b13336a7ad7f5d41e4e68e76a6e783"
+    },
+    "probe_diagnostics.csv": {
+      "bytes": 6877,
+      "sha256": "6e845653e61748b6cb9427af6047e18929c361af7cf3817a7f62fd781d41a77b"
+    },
+    "probe_diagnostics.json": {
+      "bytes": 16438,
+      "sha256": "486bd1d900b521873fe460d37308b43e8e941bfada9f2f825674044a669e5f20"
+    },
+    "runs.json": {
+      "bytes": 83512,
+      "sha256": "26af892ce85a3bf010d2f47b42315c45677edd29dcc5b47aec6394569ed80168"
+    },
+    "summary.csv": {
+      "bytes": 9451,
+      "sha256": "ecfcc48d222ae8ad4304274067d6d9100ddbd9bca699ed7040d9860f704d991c"
+    },
+    "verification.json": {
+      "bytes": 33059,
+      "sha256": "a4da8cea2f072959035139eecfbf01e6ba72c84635b37bb5d9c4b67d5f4c8d55"
+    }
+  },
+  "publication_ci": {
+    "id": 48928829024,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/SansaZheng/KronosAD/actions/runs/48928829024"
+  }
+}

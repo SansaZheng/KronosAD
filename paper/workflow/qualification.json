@@ -88,5 +88,22 @@
       "sd_crypto"
     ],
     "universal_improvement_supported": false
+  },
+  "publication": {
+    "status": "complete",
+    "result_commit": "3e5543098ed02438bae4c94f6d83fb62bff7b7c0",
+    "branch": "main",
+    "remote_csv_report_and_storage_module_verified": true,
+    "github_actions": {
+      "id": 48928829024,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/SansaZheng/KronosAD/actions/runs/48928829024"
+    },
+    "report_url": "https://github.com/SansaZheng/KronosAD/blob/main/docs/knowledge_boundary_results_CN.md",
+    "records": 84,
+    "four_datasets": true,
+    "no_active_cq_jobs": true,
+    "paid_compute_usd": 0
   }
 }
