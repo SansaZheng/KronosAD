@@ -52,6 +52,41 @@
       "j-1212-a28d8b",
       "j-1212-9c794e",
       "j-1212-ffce3c"
-    ]
+    ],
+    "source_commit": "237670bf0a567156581c999caa6332dac0423a7f",
+    "github_actions": {
+      "id": 48923518402,
+      "conclusion": "success"
+    },
+    "jobs": {
+      "environment": "j-1212-05b1f3",
+      "smoke": "j-1212-1b8e6b",
+      "tabformer": "j-1212-ede548"
+    },
+    "cq_environment": {
+      "job": "j-1212-05b1f3",
+      "passed": 72,
+      "seconds": 35.71
+    },
+    "cq_smoke": {
+      "job": "j-1212-1b8e6b",
+      "status": "done; actual shape and output gates passed"
+    }
+  },
+  "formal_results": {
+    "status": "all_four_independently_verified",
+    "records": 84,
+    "distinct_base_fits": 24,
+    "checkpoint_replays": 24,
+    "replay_rows_per_checkpoint": 128,
+    "aggregate_results": "results/knowledge_boundary_20261212",
+    "test_rows": 3939443,
+    "storage_recovery_complete": true,
+    "tabformer_output_bytes": 448545320,
+    "remaining_active_jobs": 0,
+    "primary_f1_supported_tasks": [
+      "sd_crypto"
+    ],
+    "universal_improvement_supported": false
   }
 }

@@ -1,3 +1,5 @@
+> **知识边界增强对照实验已完成：四个任务、三种子、84条方法记录。** [中文完整结果](docs/knowledge_boundary_results_CN.md) · [全部指标](results/knowledge_boundary_20261212/metrics.csv) · [固定协议](docs/knowledge_boundary_protocol_CN.md) · [代码与复现](docs/knowledge_boundary_usage_CN.md)。四组F1均值增加，但仅加密货币组满足本轮预设F1统计判据，且三个任务AP下降；Sapienza和TabFormer不如仅调阈值对照。新增边界使用校准标签，是监督正确性校正，不能称为零标签增强或因果知识旋钮。
+
 > **无监督实验已完成：9 组数据、10 个任务、3 种方法、3 个种子，共 90 次真实运行。** [中文结果报告](docs/unsupervised_benchmark_results_CN.md) · [逐次指标与混淆矩阵](results/unsupervised_v1/metrics.csv) · [实验协议](docs/unsupervised_benchmark_protocol_CN.md)。训练和固定 POT 校准不使用异常标签，完整留出测试不抽样。新增的 Kronos-mini 特征自编码适配器为单 token 重构研究，不是原版 OHLC 预测检测器；本轮未发现稳定的预训练优势，支付欺诈和洗钱任务效果较弱。
 
 > **监督金融异常数据共 9 组：** 8 组数据随仓库存储；IEEE-CIS 官方数据已下载到本地私有目录，其规则限制公开再分发。

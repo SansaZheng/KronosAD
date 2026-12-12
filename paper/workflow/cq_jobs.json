@@ -18,5 +18,15 @@
     "j-1212-899f63",
     "j-1212-1db7a2",
     "j-1212-bd21e1"
-  ]
+  ],
+  "compact_recovery": {
+    "source_commit": "237670bf0a567156581c999caa6332dac0423a7f",
+    "jobs": {
+      "environment": "j-1212-05b1f3",
+      "smoke": "j-1212-1b8e6b",
+      "tabformer": "j-1212-ede548"
+    },
+    "numerical_protocol_changed": false,
+    "reason": "CQ500MiB archive rejection"
+  }
 }

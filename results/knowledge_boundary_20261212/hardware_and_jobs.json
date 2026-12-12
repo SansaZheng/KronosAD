@@ -1,0 +1,46 @@
+{
+  "sapienza_15S": {
+    "cq_job_id": "j-1212-a28d8b",
+    "hardware": {
+      "device": "Tesla T4",
+      "memory_bytes": 15636037632
+    },
+    "source_commit": "732df102d67ebac7289aa28001825efc98b80801",
+    "cq_status": "done; expected outputs verified",
+    "local_audit": "passed;21 records and6 checkpoint replays",
+    "private_output": true
+  },
+  "sd_stock": {
+    "cq_job_id": "j-1212-9c794e",
+    "hardware": {
+      "device": "Tesla T4",
+      "memory_bytes": 15636037632
+    },
+    "source_commit": "732df102d67ebac7289aa28001825efc98b80801",
+    "cq_status": "done; expected outputs verified",
+    "local_audit": "passed;21 records and6 checkpoint replays",
+    "private_output": true
+  },
+  "sd_crypto": {
+    "cq_job_id": "j-1212-ffce3c",
+    "hardware": {
+      "device": "Tesla T4",
+      "memory_bytes": 15636037632
+    },
+    "source_commit": "732df102d67ebac7289aa28001825efc98b80801",
+    "cq_status": "done; expected outputs verified",
+    "local_audit": "passed;21 records and6 checkpoint replays",
+    "private_output": true
+  },
+  "tabformer": {
+    "cq_job_id": "j-1212-ede548",
+    "hardware": {
+      "device": "Tesla T4",
+      "memory_bytes": 15636037632
+    },
+    "source_commit": "237670bf0a567156581c999caa6332dac0423a7f",
+    "cq_status": "done; expected outputs verified",
+    "local_audit": "passed;21 records and6 checkpoint replays",
+    "private_output": true
+  }
+}

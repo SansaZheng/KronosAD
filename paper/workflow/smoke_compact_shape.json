@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "role": "actual_shape_qualification_not_financial_metrics",
+  "source": "first1024 native TabFormer records; reference label not used",
+  "input_shape": [
+    1024,
+    48
+  ],
+  "hidden_shape": [
+    1024,
+    4,
+    256
+  ],
+  "gpu_peak_gb": 0.2747464179992676,
+  "gpu_declared_gb": 6,
+  "label_access": false
+}

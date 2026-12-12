@@ -1,3 +1,3 @@
-# State: active
+# State: validated; publication pending
 
-User authorized implementation, four-dataset before/after experiments and GitHub update. Base stays unsupervised; added correctness probe is supervised and must be labelled as such. Old results are historical only. Code/data recovery and CQ resource audit completed; no duplicate task identified. No experimental gains claimed.
+All four full held-out experiments,84 records and24 checkpoint replays passed CQ and independent local checks. Mean F1 increases on all four, but3 AP metrics decline; only SD crypto meets the predeclared primary F1 support rule. This is supervised correctness enhancement over an unsupervised base, with retrospective test reuse; no causal-knob or universal improvement claim. Main publication is the remaining authorized action.

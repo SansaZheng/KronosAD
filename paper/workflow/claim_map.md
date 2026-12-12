@@ -1,15 +1,17 @@
-# Claim and evidence map — pending financial experiments
+# Final claim and evidence map
 
-| Claim | Evidence | Current limit |
+| Claim | Evidence | Finding and limit |
 | --- | --- | --- |
-| Base fitting and POT do not use target labels | caches exclude y; runtime guards; full-cohort gate tests; source audit | boundary training and validation are explicitly supervised |
-| Model/threshold selection precedes test target access | six-fit/21-record synthetic gate plus checkpoint replay; actual runs must save test_label_gate.json | not a security sandbox; historical test partitions were previously inspected |
-| Implementation runs with complete data | CQ j-1212-4bdade:70 passed in30.18s; fixed source732df102d67ebac7289aa28001825efc98b80801;12 file fingerprints verified locally | GPU real-shape qualification still pending |
-| Hidden-state correction improves anomaly detection | must use all four full three-seed before/after results, confidence intervals and Holm-adjusted group tests | no claim yet; mean F1 gain alone is insufficient |
-| Hidden states add information beyond label supervision | compare compact/full-hidden probes to same-label score-only and threshold controls | no claim yet; multiple controls are exploratory |
-| Pretraining contributes specific value | matched random-backbone compact correction and before/after | no claim yet; one architecture does not establish model-family generality |
-| Boundary is compact | validation-selected k vs full-probe balanced-accuracy tolerance; score-only comparator | predictive coordinates conditional on score context; prior8D bottleneck already limits input |
-| Selected dimensions are causal knowledge knobs | no activation intervention in this protocol | unsupported; must not claim causal mechanism |
-| Results generalize to financial deployment | would require new independent, prospective and preferably real transactions | unsupported by retrospective grouped SD data and synthetic TabFormer |
+| Base fitting/POT are label-blind; boundary is supervised | code/cache guards; CQ72 tests; runtime flags | supported as implementation behavior; enhanced system is not zero-label |
+| Full historical tests evaluated with recipes sealed first |84 run records; four gate hashes; four CQ/local verification reports |3939443 distinct test rows across tasks,3 seeds; prior historical test reuse remains |
+| Mean F1 increases on all four tasks | results/knowledge_boundary_20261212/before_after.csv | supported descriptively; not uniformly statistically robust |
+| Robust primary F1 increase | bootstrap95% interval + Holm4 adjusted group-swap p | only sd_crypto meets the predeclared conjunction; its AP decreases |
+| Overall ranking improves across tasks | AP before/after | unsupported: Sapienza, crypto and TabFormer AP decrease; stock AP increases |
+| Hidden boundary consistently beats extra-supervision controls | all84 records; paired_comparisons.json | unsupported: threshold-only wins on Sapienza and TabFormer; secondary controls exploratory |
+| Stock result is ready for deployment | six test sequences, one validation sequence, original publisher preprocessing | unsupported: Holm p0.125 and unknown real-case independence |
+| Small selected k proves unique hidden knowledge | probe_diagnostics.json | unsupported: score-only meets full-probe tolerance on all Sapienza/TabFormer seeds; original8D bottleneck |
+| Pretraining confers a universal benefit | matched random-backbone controls | unsupported; one architecture is not a model-family generalization test |
+| Coordinates are causal knobs | no intervention in this protocol | unsupported; only predictive coordinate selection |
+| Evidence and code are reproducible | two pinned numerical/storage source commits; hashes; CQ/local audits; tests; usage/protocol docs |24 distinct published base fits; failed qualification/collection attempts disclosed separately; no paid compute |
 
-Publish all negative/insignificant outcomes. Do not substitute the historical Kronos-vs-IsolationForest gains for the new KB before/after experiment.
+Final results: docs/knowledge_boundary_results_CN.md. Full row evidence remains in private CQ downloads. No test-driven change was made to the numerical recipe after observing market results.

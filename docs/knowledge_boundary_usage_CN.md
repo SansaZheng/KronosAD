@@ -51,3 +51,5 @@ python -m knowledge_boundary.report \
 私有结果包`runs/seed42/kronos/`包含适配器、三个探针、输入／隐藏／分数归一化和冻结配方；任务根目录包含固定Kronos-mini权重。`knowledge_boundary.experiment.load_fitted(run_directory, weight_directory, device)`可恢复它，评分可沿用`extract_state`、`score_features`、`predict_logits`及`prior_adjusted_score`。新数据必须使用与训练相同的特征列顺序和原尺度，不能重新拟合归一化或用新数据标签选择阈值。
 
 仓库公开聚合证据，完整逐行分数、标签、抽样位置和检查点保留在私有CQ结果中。选定少数坐标只能说明固定探针下的预测紧凑性；本轮没有真实隐藏激活干预，不能称为因果知识旋钮。
+
+存储版本兼容：初版任务的`test_scores.npz`为普通NPZ，紧凑证据版本保存原生logits和固定转换上下文，验证数组还可能使用可逆字节重排。统一使用`knowledge_boundary.storage.load_scores(path)`读取逻辑评分，不直接用`numpy.load`把原生logits当成最终异常分数。模型logits没有新增量化；保存时会验证恢复分数与同一次推理的原分数逐元素一致，检查点重放另做跨设备容差核验。
